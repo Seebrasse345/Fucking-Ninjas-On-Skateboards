@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    branches: [incoming]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the installer together and publish it
+        working-directory: incoming
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          version=$(sed -n 's/^version: //p' latest.yml)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cat Fucking-Ninjas-Setup.exe.part-* > Fucking-Ninjas-Setup.exe
+          sha256sum --strict -c SHA256SUMS
+          if [[ $(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null) == false ]]; then echo "Version $version is out already."; exit 0; fi
+          # What an attempt that broke off has left behind.
+          gh release delete "v$version" --yes --cleanup-tag 2>/dev/null || true
+          # It becomes visible only once all files are there, so no game ever finds half a version.
+          gh release create "v$version" Fucking-Ninjas-Setup.exe Fucking-Ninjas-Setup.exe.blockmap latest.yml --target main --title "Version $version" --notes-file NOTES.md --latest
