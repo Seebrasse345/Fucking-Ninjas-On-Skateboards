@@ -1,9 +1,9 @@
-version: 0.1.798
+version: 0.1.799
 files:
   - url: Fucking-Ninjas-Setup.exe
-    sha512: iVthsqKFnQwjqhCQMo5TIp+Xav8gbtH90NRiYVjM4e0k7QwIqyDyubeHXrNAXwma7hpZBlNM81ERETzw3D+uBA==
-    size: 121638191
+    sha512: 41zPpGCr77ACsmWforWiMuvPXKIAOAE+asq/lAQQ0V10owmtfG/bYCrGuqrzEcwG6hdJPlls/MrMd5GGQdWAIg==
+    size: 121639299
 path: Fucking-Ninjas-Setup.exe
-sha512: iVthsqKFnQwjqhCQMo5TIp+Xav8gbtH90NRiYVjM4e0k7QwIqyDyubeHXrNAXwma7hpZBlNM81ERETzw3D+uBA==
-releaseDate: '2027-01-01T17:18:24.941Z'
-signature: rr8xrIrySGD6QDqQXl0LVfd5zXq3Glg9VFQGW0SNKnB6TptyVYOigifCUXr6Bg4CdoyJMoQ2fsiEcFR15OP5Dw==
+sha512: 41zPpGCr77ACsmWforWiMuvPXKIAOAE+asq/lAQQ0V10owmtfG/bYCrGuqrzEcwG6hdJPlls/MrMd5GGQdWAIg==
+releaseDate: '2027-01-01T19:36:56.866Z'
+signature: rjnmhZ+E05oO3IQw8+V022vqYfuoA9wjYAMFTHI7zeesYmcugcwGqiYqp+iS/j//YwFOVJ9dgf2Cdc1VualrCg==
